@@ -1,0 +1,16 @@
+# Pacotes e arquivos baixados
+*.deb
+*.pkg.tar*
+*.sig
+
+# makepkg
+src/
+pkg/
+
+# Temporários
+*.log
+*.tmp
+
+# Python
+__pycache__/
+*.py[cod]

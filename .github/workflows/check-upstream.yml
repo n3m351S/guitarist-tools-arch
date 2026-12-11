@@ -1,0 +1,42 @@
+name: Check upstream release
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update-pkgbuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check upstream and update PKGBUILD
+        run: python .github/scripts/update_pkgbuild.py
+
+      - name: Create or update pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: automation/update-upstream
+          delete-branch: true
+          commit-message: "chore: update Guitarist Tools to upstream release"
+          title: "chore: update Guitarist Tools to latest upstream release"
+          body: |
+            Automated update detected from the official Guitarist Tools release.
+
+            - Updates `pkgver`
+            - Downloads the official Debian binary and license to calculate SHA256 checksums
+            - Does not install or merge anything automatically
+
+            Please review the changes and build the package before merging.

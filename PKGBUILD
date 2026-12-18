@@ -1,6 +1,6 @@
 
 pkgname=guitarist-tools-bin
-pkgver=2.20.1
+pkgver=2.33.0
 pkgrel=1
 pkgdesc="Unofficial binary package of Guitarist Tools for Arch Linux"
 arch=('x86_64')
@@ -23,7 +23,7 @@ source=(
 )
 
 sha256sums=(
-  '68fb535ab7947ab6198978f459b45b85926796249f7ac9f01e28898f9dc65764'
+  'fe2542860881ec1f870e185a4729251ebdb466a0f99d5c193cf96b50f23831c0'
   '2130d8694c3b35ac340097c9ba4019a4fb0ef1d3b353b4308b5a6a2436eea200'
 )
 

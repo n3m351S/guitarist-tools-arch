@@ -2,7 +2,7 @@ name: Check upstream release
 
 on:
   schedule:
-    - cron: "17 */6 * * *"
+    - cron: "17 14 */2 * *"
   workflow_dispatch:
 
 permissions:
